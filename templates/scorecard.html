@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Scorecard</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --brand: #0f766e;
+    --brand-soft: #e6fffb;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  .hero {
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 60%, #134e4a 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 26px 30px;
+    box-shadow: 0 18px 40px rgba(15, 118, 110, .18);
+  }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; font-weight: 700; text-transform: uppercase; opacity: .78; }
+  .hero h1 { margin: 8px 0 6px; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; }
+  .hero p { margin: 0; max-width: 800px; font-size: 13px; opacity: .9; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 12px; opacity: .9; }
+  .grid { display: grid; gap: 16px; }
+  .two { grid-template-columns: 380px 1fr; align-items: start; margin-top: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: 0 2px 8px rgba(17,24,39,.03); }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .sub { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+  .weight-row { padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+  .weight-row:last-child { border-bottom: 0; }
+  .weight-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 12px; }
+  .dim-name { font-weight: 700; }
+  .dim-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--brand); font-weight: 800; }
+  .weight-note { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .slider { width: 100%; margin: 8px 0 2px; accent-color: var(--brand); }
+  .weight-sum { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .weight-sum strong { color: var(--ink); }
+  .btn { border: 1px solid var(--line); background: #fff; color: #374151; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+  .btn:hover { border-color: var(--brand); color: var(--brand); }
+  .rank-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #fff; }
+  .rank-card.baseline { background: #fafafa; border-style: dashed; }
+  .rank-card.top { border-color: #99f6e4; box-shadow: 0 4px 14px rgba(15,118,110,.08); }
+  .rank-head { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: start; }
+  .rank-num { width: 32px; height: 32px; border-radius: 10px; background: #f3f4f6; color: #374151; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+  .rank-card.top .rank-num { background: var(--brand); color: #fff; }
+  .rank-name { font-weight: 700; font-size: 14px; }
+  .rank-note { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .rank-total { font-size: 20px; font-weight: 800; color: var(--brand); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .bar { height: 7px; background: #f1f5f9; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .bar > i { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 10px; padding: 2px 6px; border-radius: 999px; background: #f3f4f6; color: #4b5563; }
+  .tag.baseline { background: #f3f4f6; color: #6b7280; }
+  .tag.concept { background: var(--brand-soft); color: #115e59; }
+  .sensitivity { margin-top: 14px; padding: 12px; border-radius: 12px; background: var(--amber-soft); color: var(--amber); font-size: 12px; }
+  .sensitivity strong { color: #78350f; }
+  .sensitivity ul { margin: 6px 0 0; padding-left: 18px; }
+  .matrix-wrap { overflow-x: auto; margin-top: 18px; }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 12px; }
+  th, td { border-bottom: 1px solid #f1f5f9; padding: 8px 6px; text-align: center; }
+  th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: #fff; }
+  th { color: var(--muted); font-weight: 700; font-size: 11px; vertical-align: bottom; }
+  td.score { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+  .s1 { color: #9ca3af; }
+  .s2 { color: #6b7280; }
+  .s3 { color: #374151; }
+  .s4 { color: var(--brand); }
+  .s5 { color: #065f46; }
+  .empty { background: #fff; border: 1px dashed #cbd5e1; border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
+  .empty h2 { color: var(--ink); margin: 0 0 8px; }
+  .foot { margin-top: 28px; color: var(--muted); font-size: 11px; text-align: center; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    .hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .rank-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="app"></div>
+  <div class="foot">DSH PM Paperwork Kit · scorecard-data.js → 62_scorecard.html</div>
+</div>
+
+<script src="scorecard-data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var app = document.getElementById('app');
+  var data = window.PM_SCORECARD;
+
+  if (!data || !Array.isArray(data.dimensions) || !Array.isArray(data.items)) {
+    app.innerHTML = '<div class="empty"><h2>没有找到评分数据</h2><p>把 <code>scorecard-data.example.js</code> 复制为 <code>scorecard-data.js</code>，或让 C 根据 <code>30_rubric.json</code> 生成。</p></div>';
+    return;
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var dims = data.dimensions;
+  var items = data.items;
+  var initialWeights = {};
+  var weights = {};
+
+  dims.forEach(function (d) {
+    var w = Number(d.weight);
+    if (!isFinite(w)) w = 0;
+    initialWeights[d.id] = w;
+    weights[d.id] = w;
+  });
+
+  var scores = {};
+  items.forEach(function (item) {
+    scores[item.id] = {};
+    dims.forEach(function (d) {
+      var v = item.scores && item.scores[d.id] != null ? Number(item.scores[d.id]) : 0;
+      scores[item.id][d.id] = isFinite(v) ? v : 0;
+    });
+  });
+
+  function normalized() {
+    var sum = 0;
+    dims.forEach(function (d) { sum += Number(weights[d.id]) || 0; });
+    var out = {};
+    dims.forEach(function (d) {
+      out[d.id] = sum > 0 ? (Number(weights[d.id]) || 0) / sum * 100 : 0;
+    });
+    return out;
+  }
+
+  function ranking(w) {
+    var sum = 0;
+    dims.forEach(function (d) { sum += Number(w[d.id]) || 0; });
+    var norm = {};
+    dims.forEach(function (d) {
+      norm[d.id] = sum > 0 ? (Number(w[d.id]) || 0) / sum * 100 : 0;
+    });
+    return items.map(function (item) {
+      var total = 0;
+      dims.forEach(function (d) {
+        total += (scores[item.id][d.id] || 0) * norm[d.id] / 100;
+      });
+      return { item: item, total: total, norm: norm };
+    }).sort(function (a, b) { return b.total - a.total; });
+  }
+
+  function renderWeights() {
+    var html = dims.map(function (d) {
+      var w = weights[d.id];
+      return '<div class="weight-row">' +
+        '<div class="weight-head"><span class="dim-name">' + esc(d.name) + '</span><span class="dim-val" id="wv-' + esc(d.id) + '">' + esc(w) + '</span></div>' +
+        '<input class="slider" type="range" min="0" max="40" step="1" value="' + esc(w) + '" data-dim="' + esc(d.id) + '" aria-label="' + esc(d.name) + ' 权重">' +
+        (d.note ? '<div class="weight-note">' + esc(d.note) + '</div>' : '') +
+      '</div>';
+    }).join('');
+
+    var sum = 0;
+    dims.forEach(function (d) { sum += Number(weights[d.id]) || 0; });
+
+    document.getElementById('weights').innerHTML =
+      '<div class="card"><h2>权重</h2><p class="sub">拖动滑块；加权分按归一化权重计算。</p>' +
+      html +
+      '<div class="weight-sum"><span>当前合计 <strong id="weight-sum">' + esc(sum) + '</strong> / 归一化后按 100 计</span><button class="btn" id="reset">重置</button></div>' +
+      '</div>';
+
+    document.querySelectorAll('input[type=range]').forEach(function (input) {
+      input.addEventListener('input', function (event) {
+        var id = event.target.getAttribute('data-dim');
+        weights[id] = Number(event.target.value);
+        var label = document.getElementById('wv-' + id);
+        if (label) label.textContent = weights[id];
+        var total = 0;
+        dims.forEach(function (d) { total += Number(weights[d.id]) || 0; });
+        var sumEl = document.getElementById('weight-sum');
+        if (sumEl) sumEl.textContent = total;
+        renderResults();
+      });
+    });
+
+    var reset = document.getElementById('reset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        dims.forEach(function (d) { weights[d.id] = initialWeights[d.id]; });
+        renderWeights();
+        renderResults();
+      });
+    }
+  }
+
+  function renderResults() {
+    var rows = ranking(weights);
+    var norm = normalized();
+    var baseTop = rows[0] ? rows[0].item.id : null;
+
+    var rankingHtml = rows.map(function (row, index) {
+      var kind = row.item.kind === 'baseline' ? 'baseline' : 'concept';
+      var cls = 'rank-card ' + kind + (index === 0 ? ' top' : '');
+      var width = Math.max(0, Math.min(100, row.total / 5 * 100));
+      return '<div class="' + cls + '">' +
+        '<div class="rank-head">' +
+          '<div class="rank-num">' + (index + 1) + '</div>' +
+          '<div><div class="rank-name">' + esc(row.item.name) + '</div>' + (row.item.note ? '<div class="rank-note">' + esc(row.item.note) + '</div>' : '') + '</div>' +
+          '<div class="rank-total">' + row.total.toFixed(2) + '</div>' +
+        '</div>' +
+        '<div class="bar"><i style="width:' + width.toFixed(1) + '%"></i></div>' +
+        '<div class="tags"><span class="tag ' + kind + '">' + (kind === 'baseline' ? '基线' : '方案') + '</span>' +
+        dims.map(function (d) {
+          return '<span class="tag">' + esc(d.name) + ' ' + esc(scores[row.item.id][d.id]) + '</span>';
+        }).join('') +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var flips = [];
+    dims.forEach(function (d) {
+      [5, -5].forEach(function (delta) {
+        var w2 = {};
+        dims.forEach(function (x) { w2[x.id] = Number(weights[x.id]) || 0; });
+        w2[d.id] = Math.max(0, w2[d.id] + delta);
+        var top = ranking(w2)[0];
+        if (top && top.item.id !== baseTop) {
+          var baseName = rows[0] ? rows[0].item.name : '';
+          flips.push(esc(d.name) + ' ' + (delta > 0 ? '+5' : '-5') + ' → 第 1 名从“' + esc(baseName) + '”变为“' + esc(top.item.name) + '”');
+        }
+      });
+    });
+
+    var sensitivityHtml = flips.length
+      ? '<div class="sensitivity"><strong>权重翻转点</strong><ul>' + flips.slice(0, 8).map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul></div>'
+      : '<div class="sensitivity"><strong>权重敏感度</strong><br>在当前权重下，单维 ±5 不会改变第 1 名。</div>';
+
+    var matrixHtml = '<div class="matrix-wrap"><table><thead><tr><th>方案</th>' +
+      dims.map(function (d) {
+        return '<th>' + esc(d.name) + '<br><span style="font-weight:400">' + (norm[d.id] || 0).toFixed(1) + '%</span></th>';
+      }).join('') +
+      '</tr></thead><tbody>' +
+      items.map(function (item) {
+        return '<tr><td>' + esc(item.name) + '</td>' +
+          dims.map(function (d) {
+            var v = scores[item.id][d.id];
+            return '<td class="score s' + Math.round(v) + '">' + esc(v) + '</td>';
+          }).join('') +
+        '</tr>';
+      }).join('') +
+      '</tbody></table></div>';
+
+    document.getElementById('results').innerHTML =
+      '<div class="card"><h2>排名</h2><p class="sub">按当前权重归一化后的加权分（1–5 分制）。</p>' +
+      rankingHtml + sensitivityHtml + matrixHtml + '</div>';
+  }
+
+  app.innerHTML =
+    '<header class="hero">' +
+      '<div class="eyebrow">PM SCORECARD</div>' +
+      '<h1>' + esc(data.project || 'Untitled') + '</h1>' +
+      '<p>' + esc(data.note || '拖动权重，观察排名和翻转点。') + '</p>' +
+      '<div class="meta"><span>' + esc(data.updated || '') + '</span></div>' +
+    '</header>' +
+    '<div class="grid two">' +
+      '<div id="weights"></div>' +
+      '<div id="results"></div>' +
+    '</div>';
+
+  renderWeights();
+  renderResults();
+})();
+</script>
+</body>
+</html>

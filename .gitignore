@@ -1,0 +1,9 @@
+# Project outputs (may contain company internal data)
+runs/
+*.log
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
