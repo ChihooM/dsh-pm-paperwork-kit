@@ -39,6 +39,26 @@ mkdir -p runs
 
 DSH 会读取根目录的 `AGENTS.md`。收到“写产品提案/MRD/BRD/竞品分析”请求时，按 `prompts/00-orchestrator-d.md` 工作。
 
+## 2.2 安装全局插件
+
+```bash
+cd ~/dsh-workspaces/pm-paperwork-kit
+dsh plugin --profile <PROFILE> add ./plugin
+```
+
+`<PROFILE>` 换成你启动 DSH 用的 profile。重启后：
+
+- 设置里出现 **PM Paperwork**
+- 或直接打开 `http://127.0.0.1:<port>/pm-paperwork/`
+- 新对话可使用 `pm_config_get` / `pm_knowledge_search` / `pm_knowledge_add` 等工具
+
+如果 `dsh` 不在 PATH：
+
+```bash
+node "/Applications/DeepSeek Harness.app/Contents/Resources/app/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js" \
+  plugin --profile <PROFILE> add ./plugin
+```
+
 ## 2.5 配置信息源
 
 - A 外部信息源：`sources/a-sources.yaml`

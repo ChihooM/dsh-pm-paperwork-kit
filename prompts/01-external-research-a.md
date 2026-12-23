@@ -7,6 +7,7 @@
 - `runs/<project>/00_brief.md`
 - `doc-types/<doc_type>.md`
 - `sources/a-sources.yaml`（A 的信息源范围、排除项、最低信源数、时间窗）
+- 如果 `pm_config_get` 可用，先调 `pm_config_get({ "section": "aSources" })`，以全局配置为准；没有插件工具时再读 YAML。
 - `docs/quality-bar.md`（洞察/高度/创意门槛）
 - `docs/template-benchmark.md`（成熟模板缺口）
 - 如有历史 rubric / 竞品库，先复用再更新

@@ -27,6 +27,7 @@ When the user asks to start one of these documents:
 9. Do not put company internal data, credentials, tokens, or raw internal documents into this repository. `runs/` is gitignored.
 10. Do not invent sources, internal documents, numbers, or dates. Mark assumptions with `[A01]` and unknowns with `[U01]`.
 11. After each `send_message`, append a JSON line to `runs/<project>/messages.jsonl` with `{at, from, to, type, content, artifact}`. D merges it into `panel-data.js` `messages`.
+12. If `pm_*` tools are available, use `pm_config_get` at P0/P1/P2, `pm_knowledge_search` before the conclusion pack, and `pm_knowledge_add` at P8. If they are absent, fall back to `sources/*.yaml` and local files.
 
 Default output language: Simplified Chinese.
 

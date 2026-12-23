@@ -16,6 +16,13 @@
 先读 `00_brief.md` 中的 `doc_type`，以及 `doc-types/<doc_type>.md`。
 同时读 `docs/quality-bar.md`、`docs/template-benchmark.md`、`docs/completeness-checklist.md`：前者是“洞察/高度/创意”的门槛，中间是成熟模板的缺口清单，后者是交付完整性检查。
 
+如果当前会话有 `pm_*` 工具（说明全局插件已加载）：
+- P0 先调 `pm_config_get` 读取全局配置，把 A/B 信息源、角色 skills、C 模板、E 图表能力写进 `00_brief.md` 的约束。
+- P1/P2 让 A/B 再各自调 `pm_config_get({section:"aSources"})` / `bSources`。
+- P5 写结论包前调 `pm_knowledge_search` 找历史决策/洞察。
+- P8 调 `pm_knowledge_add` 把本轮复盘写进知识库。
+如果 `pm_*` 工具不存在，按 `sources/*.yaml` 的本地配置执行，不要假装插件已加载。
+
 如果没有指定类型，让用户从下面四项中选：
 
 - `product_proposal` 产品提案

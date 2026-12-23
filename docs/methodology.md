@@ -314,7 +314,24 @@ window.PM_PANEL = {
 
 ---
 
-## 11. DSH 通信
+## 11. 全局插件（跨对话）
+
+`plugin/` 是 DSH 插件包，提供：
+
+- 全局配置：`~/.dsh/pm-paperwork/config.json`
+- 知识库：`~/.dsh/pm-paperwork/knowledge.jsonl`
+- 模板目录：`~/.dsh/pm-paperwork/templates/`
+- 工具：`pm_config_get` / `pm_config_set` / `pm_catalog_get` / `pm_knowledge_search` / `pm_knowledge_add` / `pm_knowledge_delete` / `pm_panel_url`
+- 控制台：`http://127.0.0.1:<port>/pm-paperwork/`
+- DSH 设置里的 **PM Paperwork** 入口（Web 模式）
+
+角色使用：
+
+- D：P0 读 `pm_config_get`；P5 前 `pm_knowledge_search`；P8 `pm_knowledge_add`。
+- A：读 `aSources`；B：读 `bSources`；C：读 `templates` + `skills`；E：读 `eDiagrams`。
+- 没装插件时，回退到 `sources/*.yaml` 和本地文件。
+
+## 12. DSH 通信
 
 当前 DSH `0.2.2-rc.5`：
 
@@ -347,7 +364,7 @@ lead
 
 ---
 
-## 12. Skill 依赖
+## 13. Skill 依赖
 
 核心流程不依赖任何 skill：
 
@@ -371,7 +388,7 @@ skill 是方法说明，不是数据连接器。没有 Confluence connector，B 
 
 ---
 
-## 13. 常见反模式
+## 14. 常见反模式
 
 - 让 A 先看 B 的方案再建 rubric → 为答案找标准。
 - 让 B 先看 A 的调研 → 被头部玩家带偏。
@@ -386,7 +403,7 @@ skill 是方法说明，不是数据连接器。没有 Confluence connector，B 
 
 ---
 
-## 14. 质量闸门
+## 15. 质量闸门
 
 最终检查：
 

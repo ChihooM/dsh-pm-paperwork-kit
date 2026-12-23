@@ -9,6 +9,7 @@
 - `runs/<project>/doc-types/<doc_type>.md`
 - 架构/流程/竞品矩阵/路线图
 - 品牌视觉 tokens（`21_brand_voice.md`）
+- 如果 `pm_config_get` 可用，先调 `pm_config_get({ "section": "eDiagrams" })`，只使用启用的图表能力。
 
 ## 按文档类型选图
 

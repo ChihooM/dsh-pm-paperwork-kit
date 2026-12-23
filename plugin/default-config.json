@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "aSources": {
+    "timeWindowMonths": 18,
+    "depth": "L2",
+    "minSources": 20,
+    "minStartupSignals": 3,
+    "include": [
+      {
+        "id": "official",
+        "name": "官方 / 财报 / 产品页",
+        "type": "official",
+        "domains": [],
+        "enabled": true,
+        "notes": "公司新闻室、年报、产品页、开发者文档"
+      },
+      {
+        "id": "standards",
+        "name": "标准组织",
+        "type": "standards",
+        "domains": ["matter-smart-home.org", "threadgroup.org", "wi-fi.org", "bluetooth.com"],
+        "enabled": true,
+        "notes": "Matter / Thread / Wi-Fi / Bluetooth 等"
+      },
+      {
+        "id": "market",
+        "name": "市场研究",
+        "type": "market_research",
+        "domains": ["idc.com", "canalys.com", "omdia.tech.informa.com", "statista.com", "gartner.com"],
+        "enabled": true,
+        "notes": "市场规模、出货、份额、趋势"
+      },
+      {
+        "id": "capital",
+        "name": "资本 / 融资",
+        "type": "capital",
+        "domains": ["crunchbase.com", "pitchbook.com", "cbinsights.com", "itjuzi.com"],
+        "enabled": true,
+        "notes": "融资、并购、估值、独角兽信号"
+      },
+      {
+        "id": "reviews",
+        "name": "评论 / 社区",
+        "type": "reviews",
+        "domains": ["amazon.com", "jd.com", "tmall.com", "reddit.com", "xiaohongshu.com", "zhihu.com", "bilibili.com"],
+        "enabled": true,
+        "notes": "真实用户声音，注意抽样偏差"
+      },
+      {
+        "id": "patents",
+        "name": "专利",
+        "type": "patents",
+        "domains": ["patents.google.com", "uspto.gov", "cnipa.gov.cn"],
+        "enabled": true,
+        "notes": "技术路线与储备"
+      },
+      {
+        "id": "talent",
+        "name": "招聘 / 组织",
+        "type": "talent",
+        "domains": ["linkedin.com"],
+        "enabled": true,
+        "notes": "团队扩张方向"
+      }
+    ],
+    "exclude": [
+      "内容农场",
+      "无日期转载",
+      "只有新闻稿、没有一手来源的二手报道",
+      "无法追溯出处的截图/短视频"
+    ]
+  },
+  "bSources": {
+    "channels": [
+      {
+        "id": "confluence",
+        "name": "Confluence",
+        "type": "connector",
+        "target": "PRODUCT",
+        "enabled": true,
+        "sensitivity": "internal",
+        "notes": "产品 / 路线图 / 用户研究 / 竞品 / 复盘"
+      },
+      {
+        "id": "ops",
+        "name": "运营平台",
+        "type": "export",
+        "target": "inputs/ops/",
+        "enabled": true,
+        "sensitivity": "confidential",
+        "notes": "激活 / 留存 / 客诉 / 退货 / 配网失败率"
+      },
+      {
+        "id": "reviews",
+        "name": "口碑 / 评论",
+        "type": "export",
+        "target": "inputs/reviews/",
+        "enabled": true,
+        "sensitivity": "internal",
+        "notes": "电商 / 应用商店 / 社区 / 客服工单"
+      },
+      {
+        "id": "email",
+        "name": "工作邮箱",
+        "type": "connector",
+        "target": "Product",
+        "enabled": true,
+        "sensitivity": "confidential",
+        "notes": "产品 / 评审 / 客户反馈 / 竞品"
+      },
+      {
+        "id": "website",
+        "name": "公司官网",
+        "type": "web",
+        "target": "https://example.com",
+        "enabled": true,
+        "sensitivity": "public",
+        "notes": "产品页 / 品牌故事 / 新闻"
+      },
+      {
+        "id": "past_proposals",
+        "name": "历史提案",
+        "type": "export",
+        "target": "inputs/past_proposals/",
+        "enabled": true,
+        "sensitivity": "internal",
+        "notes": "结构 / 章节 / 论证方式 / 视觉风格"
+      },
+      {
+        "id": "templates",
+        "name": "公司模板",
+        "type": "export",
+        "target": "inputs/templates/",
+        "enabled": true,
+        "sensitivity": "internal",
+        "notes": "字体 / 配色 / 页眉页脚 / 章节"
+      },
+      {
+        "id": "brand",
+        "name": "品牌规范",
+        "type": "export",
+        "target": "inputs/brand/",
+        "enabled": true,
+        "sensitivity": "internal",
+        "notes": "调性 / 禁用词 / 视觉 tokens"
+      }
+    ]
+  },
+  "skills": {
+    "A": ["search-router", "dataxapi-data"],
+    "B": [],
+    "C": ["finesse-ui", "bcdp-browser"],
+    "E": ["finesse-ui"]
+  },
+  "templates": [
+    {
+      "id": "product-proposal-html",
+      "name": "产品提案 HTML 模板",
+      "docType": "product_proposal",
+      "path": "",
+      "notes": "填写公司模板或历史文档路径"
+    },
+    {
+      "id": "mrd-html",
+      "name": "MRD HTML 模板",
+      "docType": "mrd",
+      "path": "",
+      "notes": "填写公司模板或历史文档路径"
+    },
+    {
+      "id": "brd-deck",
+      "name": "BRD 评审 Deck",
+      "docType": "brd",
+      "path": "",
+      "notes": "填写公司模板或历史文档路径"
+    },
+    {
+      "id": "competitive-report",
+      "name": "竞品分析报告",
+      "docType": "competitive_analysis",
+      "path": "",
+      "notes": "填写公司模板或历史文档路径"
+    }
+  ],
+  "eDiagrams": [
+    {
+      "id": "inline-svg",
+      "name": "Inline SVG",
+      "type": "builtin",
+      "enabled": true,
+      "notes": "默认，无外部依赖，适合 HTML 嵌入"
+    },
+    {
+      "id": "mermaid",
+      "name": "Mermaid",
+      "type": "skill",
+      "enabled": false,
+      "notes": "如公司环境有 mermaid skill 再启用"
+    },
+    {
+      "id": "chartjs",
+      "name": "Chart.js",
+      "type": "skill",
+      "enabled": false,
+      "notes": "数据图表；需本地化依赖"
+    }
+  ],
+  "notes": {
+    "b": "B 的渠道如果没有 connector，就导出到 inputs/；没有接的渠道必须写未接入。",
+    "c": "C 的模板库按文档类型管理；公司模板优先于 profile。",
+    "e": "E 默认用 Inline SVG；其他图表 skill 需要公司环境已安装。"
+  }
+}

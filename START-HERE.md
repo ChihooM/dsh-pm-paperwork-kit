@@ -28,6 +28,22 @@ curl -fsSL https://raw.githubusercontent.com/ChihooM/dsh-pm-paperwork-kit/main/s
 
 DSH 会读取根目录的 `AGENTS.md`，里面已经写好“收到产品提案/MRD/BRD/竞品分析请求时，按 `prompts/00-orchestrator-d.md` 工作”。
 
+## 1.2 安装全局插件（推荐）
+
+```bash
+cd ~/dsh-workspaces/pm-paperwork-kit
+dsh plugin --profile <PROFILE> add ./plugin
+```
+
+`<PROFILE>` 换成你启动 DSH 的 profile（`web` / `default` / `desktop`）。重启 DSH 后，设置里会出现 **PM Paperwork**，或直接打开 `http://127.0.0.1:<port>/pm-paperwork/`。
+
+如果 `dsh` 不在 PATH，用桌面应用内置 CLI：
+
+```bash
+node "/Applications/DeepSeek Harness.app/Contents/Resources/app/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js" \
+  plugin --profile <PROFILE> add ./plugin
+```
+
 ## 1.5 配置信息源
 
 先改两个文件：

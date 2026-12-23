@@ -7,6 +7,7 @@
 - `runs/<project>/00_brief.md`
 - `doc-types/<doc_type>.md`
 - `sources/b-sources.yaml`（内部渠道、路径、敏感级别）
+- 如果 `pm_config_get` 可用，先调 `pm_config_get({ "section": "bSources" })`，以全局配置为准；没有插件工具时再读 YAML。
 - `docs/quality-bar.md`（洞察/高度/创意门槛）
 - 内部渠道：Confluence、运营平台、口碑/评论平台、工作邮箱、公司官网、历史提案/模板、品牌规范
 

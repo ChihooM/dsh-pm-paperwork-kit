@@ -39,6 +39,25 @@ cd ~/dsh-workspaces/pm-paperwork-kit && git pull --ff-only
 
 ---
 
+## 安装全局插件（推荐）
+
+仓库里带了 DSH 插件包 `plugin/`，用于**跨对话**配置 A/B 信息源、角色 skill、C 模板库、E 图表能力和知识库。
+
+```bash
+cd ~/dsh-workspaces/pm-paperwork-kit
+dsh plugin --profile <PROFILE> add ./plugin
+```
+
+`<PROFILE>` 换成你启动 DSH 用的 profile（如 `web`、`default`、`desktop`）。重启 DSH 后：
+
+- DSH 设置里会出现 **PM Paperwork**
+- 或直接打开 `http://127.0.0.1:<port>/pm-paperwork/`
+- 所有新对话都能用 `pm_config_get` / `pm_knowledge_search` 等工具
+
+详见 `plugin/README.md`。
+
+---
+
 ## 打开后怎么用
 
 1. 在 DSH 里打开 `~/dsh-workspaces/pm-paperwork-kit` 作为 workspace。
@@ -182,6 +201,13 @@ A/B 的信息源范围在 `sources/a-sources.yaml` 和 `sources/b-sources.yaml` 
 │   ├── panel.html
 │   ├── scorecard-data.example.js
 │   └── scorecard.html
+├── plugin/
+│   ├── package.json
+│   ├── cordis.patch.yml
+│   ├── index.js             # host tools + /pm-paperwork routes
+│   ├── lib/client.js        # DSH 设置里的 PM Paperwork 入口
+│   ├── public/index.html    # 可视化控制台
+│   └── README.md
 └── scripts/
     └── bootstrap-macos.sh
 ```

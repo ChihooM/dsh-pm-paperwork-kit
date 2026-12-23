@@ -10,6 +10,7 @@
 - `docs/quality-bar.md`（洞察/高度/创意门槛）
 - `docs/template-benchmark.md`（成熟模板缺口）
 - `docs/completeness-checklist.md`（交付完整性检查表）
+- 如果 `pm_config_get` 可用：先调 `pm_config_get({ "section": "templates" })` 选模板，调 `pm_config_get({ "section": "skills" })` 看 C 的 skill，调 `pm_knowledge_search` 找品牌/历史表达。
 - 公司模板 / 历史文档
 - `runs/<project>/50_diagrams/`
 - 原始证据文件（需回查时）

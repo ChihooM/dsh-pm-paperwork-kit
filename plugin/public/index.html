@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Paperwork Control Center</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --brand: #0f766e;
+    --brand-2: #134e4a;
+    --brand-soft: #e6fffb;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --danger: #b91c1c;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 20px 80px; }
+  .hero {
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 60%, #134e4a 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 26px 30px;
+    box-shadow: 0 18px 40px rgba(15, 118, 110, .18);
+  }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; font-weight: 700; text-transform: uppercase; opacity: .78; }
+  .hero h1 { margin: 8px 0 6px; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; }
+  .hero p { margin: 0; max-width: 800px; font-size: 13px; opacity: .9; }
+  .hero .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 11px; font-weight: 700; }
+  .btn {
+    border: 1px solid var(--line); background: #fff; color: #374151; border-radius: 10px;
+    padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { border-color: var(--brand); color: var(--brand); }
+  .btn.primary { background: #fff; color: var(--brand-2); border-color: #fff; }
+  .btn.primary:hover { background: var(--brand-soft); }
+  .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+  .btn.ghost:hover { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.7); }
+  .btn.danger { color: var(--danger); border-color: #fecaca; background: #fff; }
+  .btn.danger:hover { background: #fef2f2; border-color: var(--danger); }
+  .btn.sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 16px; }
+  .tab {
+    border: 1px solid var(--line); background: #fff; color: #4b5563; border-radius: 999px;
+    padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .tab:hover { border-color: var(--brand); color: var(--brand); }
+  .tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: 0 2px 8px rgba(17,24,39,.03); margin-bottom: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .sub { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+  .grid { display: grid; gap: 12px; }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .item { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #fcfcfd; }
+  .item-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .item-title { font-weight: 700; font-size: 13px; }
+  .item-id { color: var(--muted); font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { font-size: 11px; font-weight: 700; color: #4b5563; }
+  .input, .select, .textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink);
+    padding: 8px 10px; font: inherit; font-size: 12px; outline: none;
+  }
+  .input:focus, .select:focus, .textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(15,118,110,.1); }
+  .textarea { min-height: 84px; resize: vertical; }
+  .textarea.tall { min-height: 140px; }
+  .row-inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .check { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #374151; }
+  .check input { accent-color: var(--brand); }
+  .hint { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+  .success { color: #047857; }
+  .warn { color: var(--amber); }
+  .error { color: var(--danger); }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px;
+    font-size: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); opacity: 0; pointer-events: none;
+    transition: opacity .2s ease; z-index: 50;
+  }
+  .toast.show { opacity: 1; }
+  .toast.error { background: #991b1b; }
+  .skill-list { display: grid; gap: 8px; }
+  .skill { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .skill input { margin-top: 2px; accent-color: var(--brand); }
+  .skill-name { font-weight: 700; font-size: 12px; }
+  .skill-desc { color: var(--muted); font-size: 11px; }
+  .tag { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 999px; background: #f3f4f6; color: #4b5563; margin-right: 4px; }
+  .knowledge-item { border-left: 3px solid #99f6e4; padding: 8px 0 8px 12px; }
+  .knowledge-title { font-weight: 700; font-size: 13px; }
+  .knowledge-content { margin: 4px 0 0; color: #374151; font-size: 12px; white-space: pre-wrap; }
+  .knowledge-meta { margin-top: 4px; color: var(--muted); font-size: 11px; }
+  .file-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff; font-size: 12px; }
+  .file-row + .file-row { margin-top: 8px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+  .empty { text-align: center; color: var(--muted); padding: 18px; border: 1px dashed #cbd5e1; border-radius: 12px; font-size: 12px; }
+  .foot { margin-top: 24px; color: var(--muted); font-size: 11px; text-align: center; }
+  @media (max-width: 900px) {
+    .grid.two, .grid.three { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="app"></div>
+  <div class="foot">Global store: ~/.dsh/pm-paperwork · config.json · knowledge.jsonl · templates/</div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '') + '/api/';
+  var state = {
+    tab: 'a',
+    skillRole: 'A',
+    config: null,
+    catalog: null,
+    knowledge: [],
+    knowledgeTotal: 0,
+    error: ''
+  };
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function qsa(selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); }
+
+  function toast(message, isError) {
+    var el = document.getElementById('toast');
+    el.textContent = message;
+    el.className = 'toast show' + (isError ? ' error' : '');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { el.className = 'toast' + (isError ? ' error' : ''); }, 2600);
+  }
+
+  function setPath(obj, path, value) {
+    var parts = path.split('.');
+    var cur = obj;
+    for (var i = 0; i < parts.length - 1; i++) {
+      var key = parts[i];
+      if (cur[key] == null) cur[key] = /^\d+$/.test(parts[i + 1]) ? [] : {};
+      cur = cur[key];
+    }
+    cur[parts[parts.length - 1]] = value;
+  }
+
+  function getPath(obj, path) {
+    return path.split('.').reduce(function (cur, key) { return cur == null ? undefined : cur[key]; }, obj);
+  }
+
+  function fetchJson(url, options) {
+    return fetch(url, options).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+        if (!res.ok) throw new Error((data && data.error) || text || ('HTTP ' + res.status));
+        return data;
+      });
+    });
+  }
+
+  function loadAll() {
+    return Promise.all([
+      fetchJson(API + 'config'),
+      fetchJson(API + 'catalog'),
+      fetchJson(API + 'knowledge?limit=50')
+    ]).then(function (values) {
+      state.config = values[0];
+      state.catalog = values[1];
+      state.knowledge = values[2].items || [];
+      state.knowledgeTotal = values[2].total || state.knowledge.length;
+      state.error = '';
+      render();
+    }).catch(function (error) {
+      state.error = error.message;
+      render();
+    });
+  }
+
+  function saveConfig() {
+    if (!state.config) return;
+    fetchJson(API + 'config', {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(state.config)
+    }).then(function (result) {
+      state.config = result.config || state.config;
+      toast('已保存全局配置');
+    }).catch(function (error) {
+      toast('保存失败：' + error.message, true);
+    });
+  }
+
+  function bindInputs() {
+    qsa('[data-bind]').forEach(function (el) {
+      var path = el.getAttribute('data-bind');
+      var kind = el.getAttribute('data-kind') || 'text';
+      var handler = function () {
+        var value;
+        if (el.type === 'checkbox') value = el.checked;
+        else if (kind === 'number') value = Number(el.value);
+        else if (kind === 'csv') value = el.value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+        else if (kind === 'lines') value = el.value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        else value = el.value;
+        setPath(state.config, path, value);
+      };
+      el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', handler);
+    });
+
+    qsa('[data-skill]').forEach(function (el) {
+      el.addEventListener('change', function () {
+        var role = el.getAttribute('data-role');
+        var skill = el.getAttribute('data-skill');
+        var current = Array.isArray(state.config.skills[role]) ? state.config.skills[role] : [];
+        if (el.checked) {
+          if (current.indexOf(skill) < 0) current.push(skill);
+        } else {
+          current = current.filter(function (name) { return name !== skill; });
+        }
+        state.config.skills[role] = current;
+      });
+    });
+  }
+
+  function action(name, el) {
+    var index = Number(el.getAttribute('data-index'));
+    var id = el.getAttribute('data-id');
+    var value = el.getAttribute('data-value');
+
+    if (name === 'tab') { state.tab = value; render(); return; }
+    if (name === 'skill-role') { state.skillRole = value; render(); return; }
+    if (name === 'refresh') { loadAll(); return; }
+    if (name === 'save') { saveConfig(); return; }
+
+    if (name === 'add-a-source') {
+      state.config.aSources.include = state.config.aSources.include || [];
+      state.config.aSources.include.push({ id: 'source_' + Date.now().toString(36), name: '新信息源', type: 'custom', domains: [], enabled: true, notes: '' });
+      render(); return;
+    }
+    if (name === 'remove-a-source') {
+      state.config.aSources.include.splice(index, 1);
+      render(); return;
+    }
+    if (name === 'add-b-channel') {
+      state.config.bSources.channels = state.config.bSources.channels || [];
+      state.config.bSources.channels.push({ id: 'channel_' + Date.now().toString(36), name: '新渠道', type: 'export', target: 'inputs/', enabled: true, sensitivity: 'internal', notes: '' });
+      render(); return;
+    }
+    if (name === 'remove-b-channel') {
+      state.config.bSources.channels.splice(index, 1);
+      render(); return;
+    }
+    if (name === 'add-skill') {
+      var input = document.getElementById('manual-skill');
+      var role = state.skillRole;
+      var nameValue = input ? input.value.trim() : '';
+      if (!nameValue) { toast('输入 skill 名称', true); return; }
+      var list = Array.isArray(state.config.skills[role]) ? state.config.skills[role] : [];
+      if (list.indexOf(nameValue) < 0) list.push(nameValue);
+      state.config.skills[role] = list;
+      if (input) input.value = '';
+      render(); return;
+    }
+    if (name === 'add-template') {
+      state.config.templates = state.config.templates || [];
+      state.config.templates.push({ id: 'tpl_' + Date.now().toString(36), name: '新模板', docType: 'any', path: '', notes: '' });
+      render(); return;
+    }
+    if (name === 'remove-template') {
+      state.config.templates.splice(index, 1);
+      render(); return;
+    }
+    if (name === 'add-template-file') {
+      state.config.templates = state.config.templates || [];
+      state.config.templates.push({ id: 'tpl_' + Date.now().toString(36), name: value, docType: 'any', path: value, notes: '来自 templates/ 目录' });
+      render(); return;
+    }
+    if (name === 'remove-template-file') {
+      fetchJson(API + 'templates/file?name=' + encodeURIComponent(value), { method: 'DELETE' })
+        .then(function () { toast('已删除模板文件'); loadAll(); })
+        .catch(function (e) { toast('删除失败：' + e.message, true); });
+      return;
+    }
+    if (name === 'add-diagram') {
+      state.config.eDiagrams = state.config.eDiagrams || [];
+      state.config.eDiagrams.push({ id: 'diagram_' + Date.now().toString(36), name: '新图表能力', type: 'skill', enabled: false, notes: '' });
+      render(); return;
+    }
+    if (name === 'remove-diagram') {
+      state.config.eDiagrams.splice(index, 1);
+      render(); return;
+    }
+    if (name === 'add-knowledge') {
+      var title = document.getElementById('k-title');
+      var tags = document.getElementById('k-tags');
+      var type = document.getElementById('k-type');
+      var content = document.getElementById('k-content');
+      if (!title || !content) return;
+      fetchJson(API + 'knowledge', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          title: title.value,
+          tags: tags ? tags.value : '',
+          type: type ? type.value : 'note',
+          content: content.value
+        })
+      }).then(function (result) {
+        toast('已写入知识库：' + (result.entry && result.entry.title || ''));
+        loadAll();
+      }).catch(function (e) { toast('写入失败：' + e.message, true); });
+      return;
+    }
+    if (name === 'delete-knowledge') {
+      fetchJson(API + 'knowledge/' + encodeURIComponent(id), { method: 'DELETE' })
+        .then(function () { toast('已删除知识条目'); loadAll(); })
+        .catch(function (e) { toast('删除失败：' + e.message, true); });
+      return;
+    }
+    if (name === 'search-knowledge') {
+      var query = document.getElementById('k-query');
+      fetchJson(API + 'knowledge?limit=50&q=' + encodeURIComponent(query ? query.value : ''))
+        .then(function (result) {
+          state.knowledge = result.items || [];
+          state.knowledgeTotal = result.total || 0;
+          render();
+        }).catch(function (e) { toast('搜索失败：' + e.message, true); });
+      return;
+    }
+  }
+
+  function bindActions() {
+    qsa('[data-action]').forEach(function (el) {
+      el.addEventListener('click', function (event) {
+        event.preventDefault();
+        action(el.getAttribute('data-action'), el);
+      });
+    });
+  }
+
+  function field(label, value, path, kind, placeholder) {
+    return '<div class="field"><label>' + esc(label) + '</label>' +
+      '<input class="input" data-bind="' + esc(path) + '" data-kind="' + esc(kind || 'text') + '" value="' + esc(value == null ? '' : value) + '" placeholder="' + esc(placeholder || '') + '"></div>';
+  }
+
+  function textareaField(label, value, path, kind, tall) {
+    return '<div class="field"><label>' + esc(label) + '</label>' +
+      '<textarea class="textarea' + (tall ? ' tall' : '') + '" data-bind="' + esc(path) + '" data-kind="' + esc(kind || 'text') + '">' + esc(value == null ? '' : value) + '</textarea></div>';
+  }
+
+  function selectField(label, value, path, options) {
+    return '<div class="field"><label>' + esc(label) + '</label><select class="select" data-bind="' + esc(path) + '" data-kind="text">' +
+      options.map(function (opt) {
+        return '<option value="' + esc(opt[0]) + '"' + (String(value) === String(opt[0]) ? ' selected' : '') + '>' + esc(opt[1]) + '</option>';
+      }).join('') + '</select></div>';
+  }
+
+  function addButton(label, actionName) {
+    return '<button class="btn" data-action="' + esc(actionName) + '">' + esc(label) + '</button>';
+  }
+
+  function renderA() {
+    var a = state.config.aSources || {};
+    var items = Array.isArray(a.include) ? a.include : [];
+    return '<section class="card"><h2>A · 外部信息源</h2><p class="sub">这些范围会写入全局配置；A 在任何新对话里都可以通过 <span class="mono">pm_config_get</span> 读取。</p>' +
+      '<div class="grid three">' +
+        field('时间窗（月）', a.timeWindowMonths, 'aSources.timeWindowMonths', 'number') +
+        selectField('深度', a.depth, 'aSources.depth', [['L1', 'L1 · 10–15 源'], ['L2', 'L2 · 20–30 源'], ['L3', 'L3 · 40+ 源']]) +
+        field('最低信源数', a.minSources, 'aSources.minSources', 'number') +
+      '</div>' +
+      field('最低非头部/初创信号', a.minStartupSignals, 'aSources.minStartupSignals', 'number') +
+      '<div class="grid">' + items.map(function (item, index) {
+        var p = 'aSources.include.' + index;
+        return '<div class="item">' +
+          '<div class="item-head"><div><div class="item-title">' + esc(item.name || '未命名') + '</div><div class="item-id">' + esc(item.id || '') + '</div></div>' +
+          '<button class="btn sm danger" data-action="remove-a-source" data-index="' + index + '">移除</button></div>' +
+          '<div class="grid two">' +
+            field('名称', item.name, p + '.name') +
+            field('类型', item.type, p + '.type') +
+          '</div>' +
+          field('域名（逗号分隔）', Array.isArray(item.domains) ? item.domains.join(', ') : '', p + '.domains', 'csv') +
+          field('备注', item.notes, p + '.notes') +
+          '<label class="check"><input type="checkbox" data-bind="' + esc(p + '.enabled') + '" data-kind="bool"' + (item.enabled ? ' checked' : '') + '> 启用</label>' +
+        '</div>';
+      }).join('') + '</div>' +
+      '<div class="row-inline" style="margin-top:12px">' + addButton('+ 添加外部源', 'add-a-source') + '</div>' +
+      '<div style="margin-top:16px">' + textareaField('排除项（每行一个）', Array.isArray(a.exclude) ? a.exclude.join('\n') : '', 'aSources.exclude', 'lines', true) + '</div>' +
+    '</section>';
+  }
+
+  function renderB() {
+    var b = state.config.bSources || {};
+    var channels = Array.isArray(b.channels) ? b.channels : [];
+    var typeOptions = [['connector', 'connector · 已接 MCP/插件'], ['export', 'export · 导出文件'], ['web', 'web · 公开网页']];
+    var sensitivityOptions = [['public', 'public'], ['internal', 'internal'], ['confidential', 'confidential']];
+    return '<section class="card"><h2>B · 内部信息源</h2><p class="sub">配置文件只定义范围；能不能读，取决于公司 DSH 的 connector 或导出文件。没接的渠道，B 必须写“未接入”。</p>' +
+      '<div class="grid">' + channels.map(function (ch, index) {
+        var p = 'bSources.channels.' + index;
+        return '<div class="item">' +
+          '<div class="item-head"><div><div class="item-title">' + esc(ch.name || '未命名') + '</div><div class="item-id">' + esc(ch.id || '') + '</div></div>' +
+          '<button class="btn sm danger" data-action="remove-b-channel" data-index="' + index + '">移除</button></div>' +
+          '<div class="grid three">' +
+            field('名称', ch.name, p + '.name') +
+            selectField('类型', ch.type, p + '.type', typeOptions) +
+            selectField('敏感级别', ch.sensitivity, p + '.sensitivity', sensitivityOptions) +
+          '</div>' +
+          field('目标（space / 路径 / URL）', ch.target, p + '.target') +
+          field('备注', ch.notes, p + '.notes') +
+          '<label class="check"><input type="checkbox" data-bind="' + esc(p + '.enabled') + '" data-kind="bool"' + (ch.enabled ? ' checked' : '') + '> 启用</label>' +
+        '</div>';
+      }).join('') + '</div>' +
+      '<div class="row-inline" style="margin-top:12px">' + addButton('+ 添加内部渠道', 'add-b-channel') + '</div>' +
+    '</section>';
+  }
+
+  function renderSkills() {
+    var roles = [['A', 'A · 外部调研与评分'], ['B', 'B · 内部资料与提案'], ['C', 'C · 报告与视觉'], ['E', 'E · 信息图表']];
+    var role = state.skillRole;
+    var configured = (state.config.skills && state.config.skills[role]) || [];
+    var skills = (state.catalog && state.catalog.skills) || [];
+    var map = {};
+    skills.forEach(function (s) { map[s.name] = s; });
+    configured.forEach(function (name) { if (!map[name]) map[name] = { name: name, description: '未在当前 catalog 中发现（可能是未安装）', source: 'manual', provider: '' }; });
+    var names = Object.keys(map).sort(function (a, b) { return a.localeCompare(b); });
+    return '<section class="card"><h2>Skills</h2><p class="sub">按角色选择要加载的 skill。保存后写入全局配置；新对话里的 agent 通过 <span class="mono">pm_config_get</span> 读取。</p>' +
+      '<div class="tabs">' + roles.map(function (r) {
+        return '<button class="tab' + (role === r[0] ? ' active' : '') + '" data-action="skill-role" data-value="' + r[0] + '">' + esc(r[1]) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="skill-list">' + names.map(function (name) {
+        var s = map[name];
+        var checked = configured.indexOf(name) >= 0;
+        return '<label class="skill"><input type="checkbox" data-role="' + esc(role) + '" data-skill="' + esc(name) + '"' + (checked ? ' checked' : '') + '>' +
+          '<span><span class="skill-name">' + esc(name) + '</span>' + (s.description ? '<br><span class="skill-desc">' + esc(s.description) + '</span>' : '') + '</span></label>';
+      }).join('') + '</div>' +
+      '<div class="row-inline" style="margin-top:14px">' +
+        '<input id="manual-skill" class="input" style="max-width:260px" placeholder="手动添加 skill 名称">' +
+        '<button class="btn" data-action="add-skill">+ 添加</button>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderTemplates() {
+    var entries = Array.isArray(state.config.templates) ? state.config.templates : [];
+    var files = (state.catalog && state.catalog.templateFiles) || [];
+    var docTypes = [['any', 'any'], ['product_proposal', '产品提案'], ['mrd', 'MRD'], ['brd', 'BRD'], ['competitive_analysis', '竞品分析']];
+    return '<section class="card"><h2>C · 模板库</h2><p class="sub">公司模板 / 历史文档。C 按文档类型选择；HTML 是视觉母版，DOCX/PPTX 是交付格式。</p>' +
+      '<div class="grid">' + entries.map(function (tpl, index) {
+        var p = 'templates.' + index;
+        return '<div class="item">' +
+          '<div class="item-head"><div><div class="item-title">' + esc(tpl.name || '未命名') + '</div><div class="item-id">' + esc(tpl.id || '') + '</div></div>' +
+          '<button class="btn sm danger" data-action="remove-template" data-index="' + index + '">移除</button></div>' +
+          '<div class="grid two">' +
+            field('名称', tpl.name, p + '.name') +
+            selectField('文档类型', tpl.docType, p + '.docType', docTypes) +
+          '</div>' +
+          field('路径 / URL', tpl.path, p + '.path') +
+          field('备注', tpl.notes, p + '.notes') +
+        '</div>';
+      }).join('') + '</div>' +
+      '<div class="row-inline" style="margin-top:12px">' + addButton('+ 添加模板条目', 'add-template') + '</div>' +
+      '<div style="margin-top:18px"><h2 style="font-size:14px">上传公司模板</h2><p class="sub">保存到全局 templates/ 目录；支持任意文件，最大 20 MB。</p>' +
+      '<input id="template-upload" type="file" class="input" accept=".html,.htm,.docx,.pptx,.pdf,.md,.json,.pptx">' +
+      '<div class="row-inline" style="margin-top:8px"><button class="btn" id="upload-template">上传到模板库</button></div></div>' +
+      '<div style="margin-top:18px"><h2 style="font-size:14px">模板文件</h2>' +
+      (files.length ? files.map(function (file) {
+        return '<div class="file-row"><div><span class="mono">' + esc(file.name) + '</span> <span class="hint">' + esc(file.size) + ' bytes</span></div>' +
+          '<div class="row-inline"><button class="btn sm" data-action="add-template-file" data-value="' + esc(file.name) + '">加入模板库</button>' +
+          '<button class="btn sm danger" data-action="remove-template-file" data-value="' + esc(file.name) + '">删除文件</button></div></div>';
+      }).join('') : '<div class="empty">还没有上传模板文件</div>') + '</div>' +
+    '</section>';
+  }
+
+  function renderDiagrams() {
+    var items = Array.isArray(state.config.eDiagrams) ? state.config.eDiagrams : [];
+    var typeOptions = [['builtin', 'builtin · 内置'], ['skill', 'skill · 已安装 skill'], ['tool', 'tool · 工具']];
+    return '<section class="card"><h2>E · 图表能力</h2><p class="sub">E 的图表能力清单。Inline SVG 默认开启；其他图表 skill 需要公司环境已安装。</p>' +
+      '<div class="grid">' + items.map(function (item, index) {
+        var p = 'eDiagrams.' + index;
+        return '<div class="item">' +
+          '<div class="item-head"><div><div class="item-title">' + esc(item.name || '未命名') + '</div><div class="item-id">' + esc(item.id || '') + '</div></div>' +
+          '<button class="btn sm danger" data-action="remove-diagram" data-index="' + index + '">移除</button></div>' +
+          '<div class="grid two">' +
+            field('名称', item.name, p + '.name') +
+            selectField('类型', item.type, p + '.type', typeOptions) +
+          '</div>' +
+          field('备注', item.notes, p + '.notes') +
+          '<label class="check"><input type="checkbox" data-bind="' + esc(p + '.enabled') + '" data-kind="bool"' + (item.enabled ? ' checked' : '') + '> 启用</label>' +
+        '</div>';
+      }).join('') + '</div>' +
+      '<div class="row-inline" style="margin-top:12px">' + addButton('+ 添加图表能力', 'add-diagram') + '</div>' +
+    '</section>';
+  }
+
+  function renderKnowledge() {
+    var items = state.knowledge || [];
+    return '<section class="card"><h2>知识库</h2><p class="sub">跨对话沉淀：洞察、决策、竞品事实、品牌语调、历史经验。当前共 ' + esc(state.knowledgeTotal) + ' 条可读条目。</p>' +
+      '<div class="row-inline" style="margin-bottom:14px">' +
+        '<input id="k-query" class="input" style="max-width:360px" placeholder="搜索标题 / 内容 / 标签">' +
+        '<button class="btn" data-action="search-knowledge">搜索</button>' +
+        '<button class="btn" data-action="refresh">刷新</button>' +
+      '</div>' +
+      '<div class="grid">' + (items.length ? items.map(function (item) {
+        return '<div class="knowledge-item">' +
+          '<div class="knowledge-title">' + esc(item.title) + '</div>' +
+          '<div class="knowledge-content">' + esc(item.content) + '</div>' +
+          '<div class="knowledge-meta">' + (Array.isArray(item.tags) ? item.tags.map(function (tag) { return '<span class="tag">' + esc(tag) + '</span>'; }).join('') : '') +
+          '<span>' + esc(item.type || 'note') + '</span> · <span>' + esc(item.updatedAt || '') + '</span> · <button class="btn sm danger" data-action="delete-knowledge" data-id="' + esc(item.id) + '">删除</button></div>' +
+        '</div>';
+      }).join('') : '<div class="empty">还没有知识条目</div>') + '</div>' +
+      '<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px"><h2 style="font-size:14px">新增知识</h2>' +
+      '<div class="grid two">' +
+        '<div class="field"><label>标题</label><input id="k-title" class="input" placeholder="例如：端侧语音误唤醒率对比"></div>' +
+        '<div class="field"><label>标签（逗号分隔）</label><input id="k-tags" class="input" placeholder="语音, 端侧, 竞品"></div>' +
+      '</div>' +
+      '<div class="field"><label>类型</label><input id="k-type" class="input" value="insight" placeholder="insight / decision / competitor / template"></div>' +
+      '<div class="field"><label>内容</label><textarea id="k-content" class="textarea tall" placeholder="写清结论、证据、日期、适用边界"></textarea></div>' +
+      '<button class="btn primary" style="background:var(--brand);color:#fff;border-color:var(--brand)" data-action="add-knowledge">写入知识库</button></div>' +
+    '</section>';
+  }
+
+  function render() {
+    var app = document.getElementById('app');
+    if (state.error) {
+      app.innerHTML = '<div class="card"><h2>控制台加载失败</h2><p class="error">' + esc(state.error) + '</p><p class="sub">检查 DSH host 是否加载了 pm-paperwork 插件，以及 web server 是否可用。</p>' +
+        '<button class="btn" data-action="refresh">重试</button></div>';
+      bindActions();
+      return;
+    }
+    if (!state.config) {
+      app.innerHTML = '<div class="card"><h2>加载中…</h2></div>';
+      return;
+    }
+    var tabs = [['a', 'A 外部源'], ['b', 'B 内部源'], ['skills', 'Skills'], ['templates', 'C 模板'], ['diagrams', 'E 图表'], ['knowledge', '知识库']];
+    var content = state.tab === 'a' ? renderA() : state.tab === 'b' ? renderB() : state.tab === 'skills' ? renderSkills() : state.tab === 'templates' ? renderTemplates() : state.tab === 'diagrams' ? renderDiagrams() : renderKnowledge();
+    app.innerHTML =
+      '<header class="hero"><div class="eyebrow">DSH PM PAPERWORK KIT</div>' +
+        '<h1>Control Center</h1>' +
+        '<p>配置 A/B 信息源、角色 skill、C 模板库、E 图表能力和跨对话知识库。全局存储，新对话直接可用。</p>' +
+        '<div class="row"><span class="pill">Global · across conversations</span><span class="pill">' + esc(state.catalog && state.catalog.dataDir || '') + '</span>' +
+        '<button class="btn primary" data-action="save">保存修改</button>' +
+        '<button class="btn ghost" data-action="refresh">刷新</button></div></header>' +
+      '<div class="tabs">' + tabs.map(function (t) {
+        return '<button class="tab' + (state.tab === t[0] ? ' active' : '') + '" data-action="tab" data-value="' + t[0] + '">' + esc(t[1]) + '</button>';
+      }).join('') + '</div>' + content;
+    bindInputs();
+    bindActions();
+    if (state.tab === 'templates') {
+      var upload = document.getElementById('template-upload');
+      var button = document.getElementById('upload-template');
+      if (button && upload) {
+        button.addEventListener('click', function () {
+          var file = upload.files && upload.files[0];
+          if (!file) { toast('先选择文件', true); return; }
+          var reader = new FileReader();
+          reader.onload = function () {
+            var base64 = String(reader.result || '').split(',').pop();
+            fetchJson(API + 'templates/upload', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ filename: file.name, base64: base64 })
+            }).then(function () { toast('模板已上传'); loadAll(); })
+              .catch(function (e) { toast('上传失败：' + e.message, true); });
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    }
+  }
+
+  loadAll();
+})();
+</script>
+</body>
+</html>
