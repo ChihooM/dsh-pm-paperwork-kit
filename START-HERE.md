@@ -3,13 +3,19 @@
 ## 0. 一条命令
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ChihooM/dsh-pm-paperwork-kit/main/scripts/bootstrap-macos.sh | bash
+git clone https://github.com/ChihooM/dsh-pm-paperwork-kit.git ~/dsh-workspaces/pm-paperwork-kit && mkdir -p ~/dsh-workspaces/pm-paperwork-kit/runs
 ```
 
 完成后目录在：
 
 ```text
 ~/dsh-workspaces/pm-paperwork-kit
+```
+
+如果 `raw.githubusercontent.com` 可访问，也可以用 bootstrap：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ChihooM/dsh-pm-paperwork-kit/main/scripts/bootstrap-macos.sh | bash
 ```
 
 ## 1. 在 DSH 里打开

@@ -20,16 +20,22 @@
 前提：公司 Mac 已安装 DSH（建议 `0.2.2-rc.5`，至少 `0.2.1-rc.1`）和 `git`。
 
 ```bash
+git clone https://github.com/ChihooM/dsh-pm-paperwork-kit.git ~/dsh-workspaces/pm-paperwork-kit && mkdir -p ~/dsh-workspaces/pm-paperwork-kit/runs
+```
+
+如果 `raw.githubusercontent.com` 可访问，也可以用 bootstrap（自动 clone/pull）：
+
+```bash
 curl -fsSL https://raw.githubusercontent.com/ChihooM/dsh-pm-paperwork-kit/main/scripts/bootstrap-macos.sh | bash
 ```
 
-脚本会：
+完成后在 DSH 里把 `~/dsh-workspaces/pm-paperwork-kit` 作为 workspace 打开。
 
-1. 把仓库克隆到 `~/dsh-workspaces/pm-paperwork-kit`
-2. 创建 `runs/` 目录
-3. 打印下一步：在 DSH 里把这个目录作为 workspace 打开
+如果已经克隆过，更新用：
 
-如果已经克隆过，再执行同一命令会 `git pull` 更新。
+```bash
+cd ~/dsh-workspaces/pm-paperwork-kit && git pull --ff-only
+```
 
 ---
 
