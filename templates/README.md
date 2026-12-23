@@ -12,6 +12,8 @@ cp panel-data.example.js panel-data.js
 
 D 在真实项目里会把 `panel-data.js` 写到 `runs/<project>/60_report/panel-data.js`；`63_panel.html` 与它放在同一目录即可。
 
+`panel-data.js` 的 `messages` 数组来自 `runs/<project>/messages.jsonl`，由 agent 在每次 `send_message` 后显式追加。panel 展示的是结构化消息流，不是 DSH 原始聊天抓包。
+
 ## Scorecard
 
 1. 复制示例数据：

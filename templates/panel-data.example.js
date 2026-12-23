@@ -76,6 +76,14 @@ window.PM_PANEL = {
     { from: "B", to: "E", artifact: "42_final_concept.md", at: "2026-12-25 10:50" },
     { from: "E", to: "C", artifact: "50_diagrams/*.svg", at: "2026-12-25 11:10" }
   ],
+  messages: [
+    { at: "2026-12-25 09:25", from: "lead", to: "a-research", type: "task", content: "P1 外部调研，L2，按 a-sources.yaml。", artifact: "00_brief.md" },
+    { at: "2026-12-25 09:26", from: "lead", to: "b-internal", type: "task", content: "P2 内部盘点，先读 b-sources.yaml。", artifact: "00_brief.md" },
+    { at: "2026-12-25 10:00", from: "b-internal", to: "a-research", type: "question", content: "这个品类里有没有端侧 NPU 的竞品？", artifact: "11_competitor_matrix.md" },
+    { at: "2026-12-25 10:05", from: "a-research", to: "b-internal", type: "answer", content: "有 3 家，证据见 [E07][E11][E15]；其中 2 家是初创。", artifact: "10_external_research.md" },
+    { at: "2026-12-25 10:20", from: "a-research", to: "lead", type: "handoff", content: "rubric 与基线打分完成。", artifact: "30_rubric.json" },
+    { at: "2026-12-25 10:35", from: "a-research", to: "b-internal", type: "handoff", content: "盲评与红队完成，请回应。", artifact: "41_score_A.md" }
+  ],
   files: [
     "00_brief.md",
     "10_research/10_external_research.md",

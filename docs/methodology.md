@@ -9,6 +9,8 @@
 3. **取舍**：没有评分模型和基线，洞察无法变成判断。
 4. **交付物**：没有固定文件和验收标准，输出就会退化成聊天。
 
+配套阅读：`docs/template-benchmark.md`（成熟模板缺口）、`docs/completeness-checklist.md`（交付完整性）与 `docs/quality-bar.md`（洞察/高度/创意门槛）。
+
 这套流水线用四个机制逼出思考：
 
 - 先写 1 个决策问题 + 3 个可证伪假设 + 3 个 kill criteria。
@@ -96,6 +98,7 @@ runs/<project>/
     10_external_research.md
     11_competitor_matrix.md
     12_signals.md
+    13_source_confidence.md
   20_internal/
     20_internal_facts.md
     21_brand_voice.md
@@ -111,6 +114,7 @@ runs/<project>/
     43_red_team.md
     44_final_score.md
   55_conclusion_pack.md
+  messages.jsonl
   50_diagrams/
     *.svg
     51_diagram_notes.md
@@ -279,6 +283,9 @@ window.PM_PANEL = {
       scores: { baselineTop: "...", concepts: { C1: 3.8, C2: 4.3, C3: 3.5 } }
     }
   ],
+  messages: [
+    { at: "...", from: "lead", to: "a-research", type: "task", content: "...", artifact: "00_brief.md" }
+  ],
   handoffs: [],
   timeline: []
 };
@@ -336,6 +343,7 @@ lead
 - C 只读 `55_conclusion_pack.md`；缺引用可以问 A/B 一次。
 - 重要消息同时写入 `panel_*.json` 或 `55_conclusion_pack.md`。
 - 不用 `subagent_fork`；它继承上下文，破坏盲评。
+- DSH 不会自动把原始消息写进 panel。每次 `send_message` 后，发送方把 `{at, from, to, type, content, artifact}` 追加到 `messages.jsonl`；D 汇总到 `panel-data.js` 的 `messages`。panel 展示的是结构化日志，不是原始聊天抓包。
 
 ---
 

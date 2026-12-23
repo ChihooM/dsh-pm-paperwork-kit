@@ -1,0 +1,51 @@
+# A 外部信息源配置
+# 修改本文件即可控制 A 的检索范围；没有列出的源不要默认扩展。
+
+time_window_months: 18
+depth: L2
+
+include:
+  - type: official
+    description: 公司新闻室、年报、产品页、开发者文档
+    domains: []
+  - type: standards
+    description: 标准组织与协议
+    domains: [matter-smart-home.org, threadgroup.org, wi-fi.org, bluetooth.com]
+  - type: market_research
+    description: 市场与行业数据
+    domains: [idc.com, canalys.com, omdia.tech.informa.com, statista.com, gartner.com]
+  - type: capital
+    description: 融资、并购、估值
+    domains: [crunchbase.com, pitchbook.com, cbinsights.com, itjuzi.com]
+  - type: reviews
+    description: 真实用户评论与社区
+    domains: [amazon.com, jd.com, tmall.com, reddit.com, xiaohongshu.com, zhihu.com, bilibili.com]
+  - type: patents
+    description: 专利与技术信号
+    domains: [patents.google.com, uspto.gov, cnipa.gov.cn]
+  - type: talent
+    description: 招聘与组织信号
+    domains: [linkedin.com]
+
+exclude:
+  - 内容农场
+  - 无日期转载
+  - 只有新闻稿、没有一手来源的二手报道
+  - 无法追溯到原始出处的截图/短视频
+
+source_quality:
+  A: 官方/财报/标准组织/一手产品页/监管文件
+  B: 权威媒体/研究机构/可核验的融资数据库
+  C: 二手汇总/匿名爆料/未标注日期的评论
+
+requirements:
+  min_sources: 20
+  min_startup_or_adjacent_signals: 3
+  require_date: true
+  require_url: true
+  max_age_days: 540
+  at_least_three_non_head_players: true
+
+notes:
+  - 公司内部信源与外部信源冲突时，内部数据作为事实基线，外部作为参照。
+  - 本文件只定义范围；实际能否取到数据，取决于 DSH 的 web_search / web_fetch / 平台 connector。

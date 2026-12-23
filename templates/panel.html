@@ -53,6 +53,7 @@
   .agent-id { font-size: 11px; font-weight: 800; color: var(--brand); letter-spacing: .1em; }
   .model { flex: 0 0 auto; font-size: 11px; color: var(--muted); background: #f9fafb; border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
   .role { margin: 0; color: var(--muted); font-size: 13px; }
+  .sub { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #f3f4f6; color: #374151; }
   .chip.brand { background: var(--brand-soft); color: #115e59; }
@@ -81,6 +82,13 @@
   .decision-q { font-size: 12px; font-weight: 700; }
   .decision-a { font-size: 12px; color: #374151; }
   .decision-at { font-size: 11px; color: var(--muted); }
+  .msg-list { display: flex; flex-direction: column; gap: 10px; }
+  .msg { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fcfcfd; }
+  .msg-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); }
+  .msg-from, .msg-to { font-weight: 700; color: #334155; }
+  .msg-type { padding: 2px 6px; border-radius: 999px; background: var(--brand-soft); color: #115e59; }
+  .msg-body { margin: 6px 0 0; font-size: 12px; color: #374151; }
+  .msg-artifact { margin-top: 4px; font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .files { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #334155; display: flex; flex-wrap: wrap; gap: 8px; }
   .files code { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 7px; }
   .empty { background: #fff; border: 1px dashed #cbd5e1; border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
@@ -211,6 +219,20 @@
 
   var files = arr(data.files).map(function (f) { return '<code>' + esc(f) + '</code>'; }).join('');
 
+  var messages = arr(data.messages).map(function (m) {
+    return '<div class="msg">' +
+      '<div class="msg-head">' +
+        '<span class="msg-from">' + esc(m.from || '') + '</span>' +
+        '<span>→</span>' +
+        '<span class="msg-to">' + esc(m.to || '') + '</span>' +
+        '<span class="msg-type">' + esc(m.type || 'message') + '</span>' +
+        '<time>' + esc(m.at || '') + '</time>' +
+      '</div>' +
+      '<div class="msg-body">' + esc(m.content || '') + '</div>' +
+      (m.artifact ? '<div class="msg-artifact">' + esc(m.artifact) + '</div>' : '') +
+    '</div>';
+  }).join('');
+
   app.innerHTML =
     '<header class="hero">' +
       '<div class="eyebrow">DSH PM PAPERWORK KIT</div>' +
@@ -224,6 +246,7 @@
       '<section class="card"><h2>Handoffs</h2><div class="timeline">' + (handoffs || '<p class="role">暂无交接记录</p>') + '</div></section>' +
       '<section class="card"><h2>User decisions</h2>' + (decisions ? '<ul class="decision-list">' + decisions + '</ul>' : '<p class="role">暂无用户决策</p>') + '</section>' +
     '</div>' +
+    '<section class="card" style="margin-top:16px"><h2>Message flow（logged）</h2><p class="sub">由 agent 写入 messages.jsonl 后汇总；不是 DSH 原始聊天抓包。</p><div class="msg-list">' + (messages || '<p class="role">暂无消息记录</p>') + '</div></section>' +
     '<section class="card" style="margin-top:16px"><h2>Files</h2><div class="files">' + (files || '<span class="role">暂无文件</span>') + '</div></section>';
 })();
 </script>

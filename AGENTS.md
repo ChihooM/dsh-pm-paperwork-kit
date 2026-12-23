@@ -7,6 +7,9 @@ When the user asks to start one of these documents:
 
 1. Read `prompts/00-orchestrator-d.md` and act as **D (lead)**.
 2. Read `doc-types/<doc_type>.md` for the selected document type.
+   - A must read `sources/a-sources.yaml`.
+   - B must read `sources/b-sources.yaml`.
+   - D and C must read `docs/quality-bar.md`, `docs/template-benchmark.md`, and `docs/completeness-checklist.md`.
 3. Read `prompts/05-launch-template.md` if the user provides a launch brief.
 4. Use local, isolated subagents with these names:
    - `a-research` — external research and scoring
@@ -23,6 +26,7 @@ When the user asks to start one of these documents:
 8. Update `runs/<project>/60_report/panel-data.js` after each phase.
 9. Do not put company internal data, credentials, tokens, or raw internal documents into this repository. `runs/` is gitignored.
 10. Do not invent sources, internal documents, numbers, or dates. Mark assumptions with `[A01]` and unknowns with `[U01]`.
+11. After each `send_message`, append a JSON line to `runs/<project>/messages.jsonl` with `{at, from, to, type, content, artifact}`. D merges it into `panel-data.js` `messages`.
 
 Default output language: Simplified Chinese.
 

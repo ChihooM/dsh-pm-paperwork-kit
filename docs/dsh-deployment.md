@@ -39,6 +39,13 @@ mkdir -p runs
 
 DSH 会读取根目录的 `AGENTS.md`。收到“写产品提案/MRD/BRD/竞品分析”请求时，按 `prompts/00-orchestrator-d.md` 工作。
 
+## 2.5 配置信息源
+
+- A 外部信息源：`sources/a-sources.yaml`
+- B 内部信息源：`sources/b-sources.yaml`
+
+配置文件只定义范围，不建立连接。实际取数取决于 DSH 的 web_search / web_fetch / MCP / connector。没有 connector 时，把文件导出到 `inputs/`，B 读文件；没接的渠道 B 会写“未接入”。
+
 ---
 
 ## 2. DSH 原生能力

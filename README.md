@@ -88,6 +88,7 @@ DSH 当前版本支持同树 subagent 互相 `send_message`，不需要额外插
 40_concepts/43_red_team.md
 40_concepts/44_final_score.md
 55_conclusion_pack.md
+messages.jsonl
 50_diagrams/*.svg
 50_diagrams/51_diagram_notes.md
 60_report/60_proposal.html
@@ -142,6 +143,8 @@ DSH 当前版本支持同树 subagent 互相 `send_message`，不需要额外插
 
 注意：skill 是方法说明，不是数据连接器。没有 Confluence connector，B 不会自动看到公司文档；需要导出/上传。
 
+A/B 的信息源范围在 `sources/a-sources.yaml` 和 `sources/b-sources.yaml` 中配置。配置文件只定义范围，不建立连接；实际连接取决于公司 DSH 的 web_search / MCP / connector。详见 `sources/README.md`。
+
 ---
 
 ## 目录地图
@@ -153,7 +156,10 @@ DSH 当前版本支持同树 subagent 互相 `send_message`，不需要额外插
 ├── docs/
 │   ├── methodology.md        # 方法论：流水线、契约、评分、面板
 │   ├── dsh-deployment.md     # DSH subagent 通信、验证、排障
-│   └── document-types.md     # 四类文档的差异说明
+│   ├── document-types.md     # 四类文档的差异说明
+│   ├── template-benchmark.md # 对成熟模板的对照与缺口
+│   ├── completeness-checklist.md # 交付完整性检查表
+│   └── quality-bar.md        # 洞察/高度/创意/反汇总门槛
 ├── prompts/
 │   ├── 00-orchestrator-d.md
 │   ├── 01-external-research-a.md
@@ -167,6 +173,10 @@ DSH 当前版本支持同树 subagent 互相 `send_message`，不需要额外插
 │   ├── mrd.md
 │   ├── brd.md
 │   └── competitive_analysis.md
+├── sources/
+│   ├── a-sources.yaml        # A 外部信息源配置
+│   ├── b-sources.yaml        # B 内部信息源配置
+│   └── README.md
 ├── templates/
 │   ├── panel-data.example.js
 │   ├── panel.html

@@ -1,0 +1,73 @@
+# B 内部信息源配置
+# type: connector = DSH 里已接的 MCP/connector；type: export = 用户导出到 workspace 的文件；type: web = 公开官网。
+# 没接上的渠道，B 必须写“未接入”，不能假装。
+
+channels:
+  - id: confluence
+    type: connector
+    status: auto
+    space: "PRODUCT"
+    keywords: [产品, 路线图, 用户研究, 竞品, 复盘]
+    recency_days: 365
+    sensitivity: internal
+
+  - id: ops
+    type: export
+    path: inputs/ops/
+    metrics: [激活, 留存, 客诉, 退货, 配网失败率]
+    sensitivity: confidential
+
+  - id: reviews
+    type: export
+    path: inputs/reviews/
+    sources: [电商评论, 应用商店, 社区, 客服工单]
+    sample_note: 说明抽样时间、平台、样本量
+    sensitivity: internal
+
+  - id: email
+    type: connector
+    status: auto
+    folder: "Product"
+    keywords: [产品, 评审, 客户反馈, 竞品]
+    sensitivity: confidential
+
+  - id: website
+    type: web
+    url: "https://example.com"
+    pages: [产品页, 品牌故事, 新闻]
+    sensitivity: public
+
+  - id: past_proposals
+    type: export
+    path: inputs/past_proposals/
+    use: [结构, 章节, 论证方式, 视觉风格]
+    sensitivity: internal
+
+  - id: templates
+    type: export
+    path: inputs/templates/
+    use: [公司模板, 字体, 配色, 页眉页脚]
+    sensitivity: internal
+
+  - id: brand
+    type: export
+    path: inputs/brand/
+    use: [品牌调性, 禁用词, 视觉 tokens]
+    sensitivity: internal
+
+brand:
+  tone: [可靠, 克制, 家庭]
+  banned_words: [赋能, 抓手, 生态化, 降本增效]
+  visual_tokens:
+    primary: "#0F766E"
+    secondary: "#134E4A"
+    neutral: "#111827"
+
+sensitivity:
+  redact: [客户姓名, 手机号, 邮箱, 具体营收, 未公开定价]
+  external_report: false
+
+notes:
+  - 本文件只定义渠道和范围；实际连接取决于公司 DSH 的 MCP/connector。
+  - 没有 connector 时，把文档导出到 `inputs/`，B 读文件。
+  - B 只输出结论和必要引用，不整段复制敏感原文。

@@ -14,6 +14,7 @@
 ## 文档类型（P0 必做）
 
 先读 `00_brief.md` 中的 `doc_type`，以及 `doc-types/<doc_type>.md`。
+同时读 `docs/quality-bar.md`、`docs/template-benchmark.md`、`docs/completeness-checklist.md`：前者是“洞察/高度/创意”的门槛，中间是成熟模板的缺口清单，后者是交付完整性检查。
 
 如果没有指定类型，让用户从下面四项中选：
 
@@ -44,18 +45,18 @@ P4 的“3 个方案”按 `solution_unit` 生成；P5 的评分对象按 `rubri
 
 ### P0 立项（你）
 
-读用户输入 → 写 `00_brief.md`：决策问题、目标用户、核心场景、3 个可证伪假设、3 个 kill criteria、约束（BOM/品牌/技术/时间）、成功标准、缺失信息。
+读用户输入 → 写 `00_brief.md`：决策问题、目标用户、核心场景、3 个可证伪假设、3 个 kill criteria、约束（BOM/品牌/技术/时间）、成功标准、缺失信息、文档控制字段（owner/version/status/approvers/distribution/change_log）。
 
 只问最多 3 个关键问题；用户确认后进 P1。
 
 ### P1 外部调研（A）
 
-输入：`00_brief.md` + `doc-types/<doc_type>.md`。
-输出：`10_research/10_external_research.md`、`10_research/11_competitor_matrix.md`、`10_research/12_signals.md`。
+输入：`00_brief.md` + `doc-types/<doc_type>.md` + `sources/a-sources.yaml`。
+输出：`10_research/10_external_research.md`、`10_research/11_competitor_matrix.md`、`10_research/12_signals.md`、`10_research/13_source_confidence.md`。
 
 ### P2 内部盘点（B）
 
-输入：`00_brief.md` + `doc-types/<doc_type>.md` + 内部渠道。
+输入：`00_brief.md` + `doc-types/<doc_type>.md` + `sources/b-sources.yaml` + 内部渠道。
 输出：`20_internal/20_internal_facts.md`、`20_internal/21_brand_voice.md`、`20_internal/22_user_voice.md`。
 
 P1 和 P2 可以并行。D 在一条消息里同时启动 `a-research` 和 `b-internal`。
@@ -84,7 +85,15 @@ B 回应并收敛 → `40_concepts/42_final_concept.md`（含 3 个卖点、MoSC
 
 A 复评 → `40_concepts/44_final_score.md`。
 
-你写 `55_conclusion_pack.md`。
+你写 `55_conclusion_pack.md`。写之前必须过“质量门槛”：
+
+- 一句话 Thesis（主张）是什么？
+- Why now / Why us / Why not / What kills it / What changes our mind？
+- 是否至少有 3 条“非显然”洞察？没有就回 A/B 补，不要直接写报告。
+- 每个卖点是否回答“为什么是我们”？没有就删掉或降级。
+- 是否有“不做/现状”基线？没有就补。
+- 是否有最强反方、kill criteria、最便宜验证？没有就补。
+- 财务/供应链/合规假设是否标“待确认”？没有就补。
 
 ### P6 图表（E）
 
@@ -95,6 +104,7 @@ A 复评 → `40_concepts/44_final_score.md`。
 
 输入：`55_conclusion_pack.md` + 模板 + `21_brand_voice.md` + 图表 + 证据 + `doc-types/<doc_type>.md`。
 输出：`60_report/60_proposal.html`、`60_report/61_exec_summary.md`、`60_report/62_scorecard.html`、`60_report/63_panel.html`。
+封面/页脚要有 document control（owner/version/status/approvers/distribution/change log）；附录按 profile 的 `required_appendices` 补齐。
 
 ### P8 复盘（你）
 
@@ -111,6 +121,16 @@ A 复评 → `40_concepts/44_final_score.md`。
 - P1 与 P2 并行；D 在一条消息里同时启动 `a-research` 和 `b-internal`。
 - 子代理完成后，D 用 `list_agents` 看状态；不要轮询；等完成通知。
 - `send_message` 只返回 `messageId`，不返回回复；要求对方显式回消息。
+
+### 消息流记录
+
+DSH 不会自动把 agent 间的消息写进你的 panel。要看到“对话流”，必须显式记录：
+
+- 每次 `send_message` 后，发送方把一条记录追加到 `runs/<project>/messages.jsonl`：
+  `{"at":"...","from":"a-research","to":"b-internal","type":"question|answer|handoff|decision","content":"...","artifact":"..."}`
+- D 在每个阶段把 `messages.jsonl` 汇总进 `panel-data.js` 的 `messages` 数组。
+- `63_panel.html` 会渲染“Message flow（logged）”；这是结构化日志，不是 DSH 原始聊天抓包。
+- 重要决策必须同时写进 `55_conclusion_pack.md`，不能只留在消息里。
 
 ## 质量闸门（不过就打回）
 

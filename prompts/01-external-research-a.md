@@ -6,6 +6,9 @@
 
 - `runs/<project>/00_brief.md`
 - `doc-types/<doc_type>.md`
+- `sources/a-sources.yaml`（A 的信息源范围、排除项、最低信源数、时间窗）
+- `docs/quality-bar.md`（洞察/高度/创意门槛）
+- `docs/template-benchmark.md`（成熟模板缺口）
 - 如有历史 rubric / 竞品库，先复用再更新
 
 深度默认 L2。连续两轮无新信息即停。
@@ -45,6 +48,7 @@
 
 ## 研究协议
 
+0. 先读 `sources/a-sources.yaml`：只从 `include` 的源类型/域名检索，避开 `exclude`；遵守 `min_sources`、`time_window_months`、`require_date`、`require_url`。实际取不到时写“不可用”，不要编。
 1. 把决策问题拆成 5–7 个研究问题；定时间窗（默认最近 18 个月，基础事实可放宽并标日期）。
 2. 四层扫描：需求/技术/供给/资本与信号。
 3. 信源：官方发布/财报/标准组织/产品页/应用商店/真实评论/融资报道/专利/招聘/展会/开发者文档。L2 至少 20 个独立信源，至少 3 个非头部/初创信号。
@@ -58,6 +62,9 @@
    - 对我们的动作（做/不做/怎么试）
 5. 竞品矩阵字段：公司、类型、定位、核心能力、端侧/云、价格、生态、优势、短板、近期动作、信源。
 6. 输出 5 条 so-what、3 个机会窗口、3 个风险、5 个未知。L1 10–15 源，L3 40+ 源。
+7. 所有类型尽量回答：市场定义/规模、目标细分/购买标准、渠道、客户声音/赢单输单、竞品 SWOT、加权评分、监测信号。没有数据就写“未找到”，不要跳过。
+8. 每个关键数字标来源等级（A/B/C）和置信度（高/中/低）；不要用“行业普遍认为”替代来源。
+9. 至少回答：Why now？Why not（最强反方）？What would change our mind？
 
 ## 评分模型
 
@@ -69,8 +76,9 @@
 ## 输出
 
 - `10_research/10_external_research.md`（执行摘要 + 洞察五问 + 机会/风险/未知）
-- `10_research/11_competitor_matrix.md`（表格）
+- `10_research/11_competitor_matrix.md`（表格；含端侧/云、价格、生态、用户声音）
 - `10_research/12_signals.md`（弱信号/领先指标）
+- `10_research/13_source_confidence.md`（每个关键来源：A/B/C 级、日期、置信度、支持/反驳什么）
 - `30_model/30_rubric.json`（维度/权重/锚点/硬门槛）
 - `30_model/31_baseline_scores.md`（基线排名）
 - `40_concepts/41_score_A.md`（盲评）

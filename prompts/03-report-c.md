@@ -7,6 +7,9 @@
 - `runs/<project>/55_conclusion_pack.md`（唯一事实源）
 - `runs/<project>/20_internal/21_brand_voice.md`
 - `runs/<project>/doc-types/<doc_type>.md`
+- `docs/quality-bar.md`（洞察/高度/创意门槛）
+- `docs/template-benchmark.md`（成熟模板缺口）
+- `docs/completeness-checklist.md`（交付完整性检查表）
 - 公司模板 / 历史文档
 - `runs/<project>/50_diagrams/`
 - 原始证据文件（需回查时）
@@ -19,7 +22,7 @@
 
 如果公司没有模板，用下面的通用骨架：
 
-- 封面：项目名、日期、版本、一句话结论
+- 封面：项目名、日期、版本、一句话结论；document control（owner/status/approvers/distribution/change log）
 - 决策摘要（一页纸）：机会 / 推荐方案 / 3 个卖点 / 投入与回报 / 关键风险 / 请求的决策
 - 机会：3–5 条洞察，每条“结论 + 证据 + 所以呢”
 - 竞争与定位：2x2、竞品矩阵精简、空白位
@@ -28,6 +31,7 @@
 - 商业与路线图：价格带、渠道、里程碑、KPI
 - 风险与验证：kill criteria、试点、验证实验
 - 依据：来源 `[E01]`...、内部文档 `[I01]`...、假设 `[A01]`...、未知 `[U01]`...
+- 附录：按 profile 的 `required_appendices` 补齐：source confidence、assumptions、open issues、glossary、traceability matrix、decision log、monitoring plan、行动表（action/owner/due/metric）
 
 不同文档的章节以 profile 为准：
 
@@ -44,6 +48,10 @@
 - 证据：正文角标 `[E01]`，文末集中列；推断标“推断”，假设标“假设”；不写小字。
 - 图文：每节至少一个视觉锚点；用 E 的 SVG，不自己重画。
 - 品牌：按 `21_brand_voice.md` 的语调与视觉 tokens；正反例自检。
+- 反“汇总感”：每节至少有一个具体数字+日期+来源、具名竞品/公司/产品、取舍（放弃什么）、验证信号；否则不要写这一节。
+- 每段只讲一个判断；不要“随着……越来越重要”这种无信息开头。
+- 没有非显然洞察时，直接写“本轮未发现差异化洞察”，不要用漂亮话掩盖。
+- 建议必须带 owner/date/metric；没有就不算建议。
 
 ## 视觉规范
 
@@ -81,3 +89,5 @@ HTML 是视觉母版，DOCX/PPTX 是交付格式；不要期待像素级转换�
 - 一页纸可独立看懂。
 - 手机/电脑都可读。
 - 没有过程记录、小字备注、AI 痕迹。
+- 文档控制字段齐全；附录里的 sources/assumptions/open issues/glossary 可查。
+- 每条建议有 owner/date/metric；没有就删掉或标“待定”。

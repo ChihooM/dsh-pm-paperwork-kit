@@ -28,6 +28,15 @@ curl -fsSL https://raw.githubusercontent.com/ChihooM/dsh-pm-paperwork-kit/main/s
 
 DSH 会读取根目录的 `AGENTS.md`，里面已经写好“收到产品提案/MRD/BRD/竞品分析请求时，按 `prompts/00-orchestrator-d.md` 工作”。
 
+## 1.5 配置信息源
+
+先改两个文件：
+
+- A 外部信息源：`sources/a-sources.yaml`
+- B 内部信息源：`sources/b-sources.yaml`
+
+配置文件只定义范围。A 能不能查网页/平台，取决于 DSH 的 `web_search` / `web_fetch` / 平台 connector；B 能不能查 Confluence/运营/邮箱，取决于公司 DSH 的 MCP/connector。没有 connector 就把文档导出到 `inputs/`，B 读文件；没接的渠道 B 会写“未接入”。
+
 ## 2. 第一次跑：产品提案
 
 新建对话，粘贴 `prompts/05-launch-template.md`，把内容填成类似：
