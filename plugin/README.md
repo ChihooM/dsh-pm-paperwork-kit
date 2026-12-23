@@ -19,7 +19,9 @@ cd ~/dsh-workspaces/pm-paperwork-kit
 dsh plugin --profile <PROFILE> add ./plugin
 ```
 
-`<PROFILE>` 换成你平时启动 DSH 用的 profile（例如 `web`、`default`、`desktop`）。不确定时：
+`<PROFILE>` 换成你平时启动 DSH 用的 profile（例如 `web`、`default`、`desktop`）。命令依赖 `pnpm`；如果提示找不到 pnpm，先执行 `npm i -g pnpm` 或 `corepack enable`。
+
+不确定时：
 
 ```bash
 ls ~/.dsh/profiles
